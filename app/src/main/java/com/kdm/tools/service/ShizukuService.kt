@@ -2,7 +2,6 @@ package com.kdm.tools.service
 
 import android.content.pm.PackageManager
 import rikka.shizuku.Shizuku
-import java.io.BufferedReader
 
 object ShizukuService {
 
@@ -19,19 +18,13 @@ object ShizukuService {
     }
 
     fun exec(cmd: String): String {
-        if (!isBinderAlive() || !hasPermission()) return "ERR: shizuku tidak aktif"
         return try {
-            val p = Shizuku.newProcess(arrayOf("sh", "-c", cmd), null, null)
-            val out = StringBuilder()
-            p.inputStream.bufferedReader().use { r: BufferedReader ->
-                var line: String?
-                while (true) {
-                    line = r.readLine()
-                    if (line == null) break
-                    out.append(line).append("\n")
-                }
-            }
-            out.toString().trim()
+            val p = ProcessBuilder("sh", "-c", cmd)
+                .redirectErrorStream(true)
+                .start()
+            val out = p.inputStream.bufferedReader().readText()
+            p.waitFor()
+            out.trim()
         } catch (t: Throwable) { "ERR: ${t.message}" }
     }
 
