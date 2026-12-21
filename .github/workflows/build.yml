@@ -1,4 +1,4 @@
-name: Build tools-kdm
+name: Build APK
 
 on:
   push:
@@ -23,11 +23,24 @@ jobs:
         uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: 8.7
+          validate-wrappers: false
+
+      - name: Debug tree
+        run: |
+          echo "=== root ==="
+          ls -la
+          echo "=== app ==="
+          ls -la app/ || true
+          echo "=== settings ==="
+          cat settings.gradle || cat settings.gradle.kts || true
+          echo "=== root build ==="
+          cat build.gradle || cat build.gradle.kts || true
 
       - name: Build Release
-        run: gradle assembleRelease --no-daemon --stacktrace
+        run: gradle assembleRelease --no-daemon --stacktrace --info
 
       - name: Upload APK
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: KDM-TOOLS-apk
