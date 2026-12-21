@@ -13,24 +13,17 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 17
-
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v3
-        with:
-          gradle-version: 8.7
-          validate-wrappers: false
-
-      - name: Build Release
-        run: gradle assembleRelease --no-daemon --stacktrace
-
-      - name: Upload APK
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: KDM-TOOLS-apk
-          path: app/build/outputs/apk/release/*.apk
+      - name: LIHAT ISI REPO
+        run: |
+          echo "===== ROOT ====="
+          ls -la
+          echo "===== SEMUA FILE GRADLE ====="
+          find . -name "*.gradle*" -not -path "./.git/*" | sort
+          echo "===== ISI settings.gradle ====="
+          cat settings.gradle 2>&1 || echo "TIDAK ADA"
+          echo "===== ISI build.gradle ====="
+          cat build.gradle 2>&1 || echo "TIDAK ADA"
+          echo "===== ISI app/build.gradle ====="
+          cat app/build.gradle 2>&1 || echo "TIDAK ADA"
+          echo "===== TASK LIST ====="
+          gradle tasks 2>&1 | head -60
