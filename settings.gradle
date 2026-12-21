@@ -1,3 +1,8 @@
+// settings.gradle
+// Root project name
+rootProject.name = "KDM-TOOLS"
+
+// Plugin repositories — wajib buat Android plugin
 pluginManagement {
     repositories {
         google()
@@ -5,6 +10,8 @@ pluginManagement {
         gradlePluginPortal()
     }
 }
+
+// Dependency repositories
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
@@ -12,5 +19,6 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "KDM-TOOLS"
+
+// Include module — WAJIB, tanpa ini assembleRelease gak akan ada
 include(":app")
