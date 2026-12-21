@@ -13,6 +13,25 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: INSPECT REPO
+        run: |
+          echo "########## ROOT LS ##########"
+          ls -la
+          echo "########## FIND GRADLE FILES ##########"
+          find . -maxdepth 4 -name "*.gradle" -o -name "*.gradle.kts" -o -name "*.kts" | sort
+          echo "########## SETTINGS.GRADLE ##########"
+          cat settings.gradle 2>&1 || echo "NO settings.gradle"
+          echo "########## SETTINGS.GRADLE.KTS ##########"
+          cat settings.gradle.kts 2>&1 || echo "NO settings.gradle.kts"
+          echo "########## ROOT BUILD.GRADLE ##########"
+          cat build.gradle 2>&1 || echo "NO build.gradle"
+          echo "########## APP DIR ##########"
+          ls -la app/ 2>&1 || echo "NO app/"
+          echo "########## APP BUILD.GRADLE ##########"
+          cat app/build.gradle 2>&1 || echo "NO app/build.gradle"
+          echo "########## GRADLE TASKS ##########"
+          gradle tasks 2>&1 | head -80
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
@@ -25,19 +44,8 @@ jobs:
           gradle-version: 8.7
           validate-wrappers: false
 
-      - name: Debug tree
-        run: |
-          echo "=== root ==="
-          ls -la
-          echo "=== app ==="
-          ls -la app/ || true
-          echo "=== settings ==="
-          cat settings.gradle || cat settings.gradle.kts || true
-          echo "=== root build ==="
-          cat build.gradle || cat build.gradle.kts || true
-
       - name: Build Release
-        run: gradle assembleRelease --no-daemon --stacktrace --info
+        run: gradle assembleRelease --no-daemon --stacktrace
 
       - name: Upload APK
         if: always()
