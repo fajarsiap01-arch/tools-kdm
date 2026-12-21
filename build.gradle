@@ -1,4 +1,12 @@
+// build.gradle (root)
+// Semua plugin di-declare di sini, tapi cuma di-apply di module app.
+// Kalau baris ini salah, plugin Android gak ke-load.
 plugins {
     id 'com.android.application' version '8.5.2' apply false
     id 'org.jetbrains.kotlin.android' version '1.9.24' apply false
+}
+
+// Opsional: task bersih-bersih buat debug
+tasks.register('clean', Delete) {
+    delete rootProject.buildDir
 }
