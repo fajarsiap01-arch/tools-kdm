@@ -25,12 +25,15 @@ jobs:
         uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: 8.7
+          cache-read-only: false
 
       - name: Build Release
-        run: gradle assembleRelease --no-daemon --stacktrace
+        run: gradle assembleRelease --no-daemon --stacktrace --warning-mode all
 
       - name: Cek APK
-        run: find app/build/outputs -name "*.apk" -type f -ls || true
+        run: |
+          echo "=== Cari APK ==="
+          find app/build/outputs -name "*.apk" -type f -ls || true
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
@@ -38,3 +41,4 @@ jobs:
           name: KDM-TOOLS-apk
           path: app/build/outputs/apk/release/*.apk
           if-no-files-found: error
+          retention-days: 30
