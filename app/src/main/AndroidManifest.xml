@@ -8,14 +8,13 @@
     <uses-permission android:name="moe.shizuku.manager.permission.API_V23"/>
 
     <application
-        android:allowBackup="false"
-        android:icon="@drawable/ic_launcher_foreground"
-        android:roundIcon="@drawable/ic_launcher_foreground"
-        android:label="KDM TOOLS"
-        android:theme="@style/Theme.KDMTools"
-        android:supportsRtl="true"
-        tools:targetApi="34">
-
+    android:allowBackup="false"
+    android:icon="@android:drawable/sym_def_app_icon"
+    android:roundIcon="@android:drawable/sym_def_app_icon"
+    android:label="KDM TOOLS"
+    android:theme="@style/Theme.KDMTools"
+    android:supportsRtl="true">
+       
         <activity
             android:name=".MainActivity"
             android:exported="true"
